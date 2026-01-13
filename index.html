@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>پرواز کارڈ - سرکاری رجسٹریشن پورٹل</title>
+  
+  <!-- پروفیشنل اردو فونٹس -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Professional Government Theme (Green Theme) -->
+  <style>
+    /* ==== سرکاری سبز تھیم ==== */
+    :root {
+      --govt-green: #006400;
+      --govt-dark-green: #004d00;
+      --govt-light-green: #008000;
+      --govt-gold: #D4AF37;
+      --govt-light-gold: #FFD700;
+      --govt-white: #FFFFFF;
+      --govt-light: #F0F8F0;
+      --govt-border: #C8E6C9;
+      --govt-success: #28A745;
+      --govt-warning: #FFC107;
+      --govt-danger: #DC3545;
+      --govt-text: #1A331A;
+      --govt-text-light: #4D6B4D;
+      --govt-shadow: 0 2px 8px rgba(0, 100, 0, 0.1);
+      --govt-shadow-lg: 0 4px 15px rgba(0, 100, 0, 0.12);
+    }
+
+    /* ==== پروفیشنل اردو فونٹ سیٹنگ ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      -moz-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    html {
+      height: 100%;
+      -webkit-overflow-scrolling: touch;
+      font-size: 14px;
+    }
+
+    body {
+      direction: rtl;
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Sans Arabic', 'Inter', sans-serif;
+      background: linear-gradient(135deg, #F0F8F0 0%, #E8F5E8 100%);
+      color: var(--govt-text);
+      line-height: 1.6;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: hidden;
+      padding: 0;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ==== سرکاری ہیڈر (سبز تھیم) ==== */
+    .govt-header {
+      background: linear-gradient(90deg, var(--govt-dark-green) 0%, var(--govt-green) 100%);
+      color: var(--govt-white);
+      padding: 12px 0;
+      border-bottom: 3px solid var(--govt-gold);
+      text-align: center;
+      box-shadow: var(--govt-shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 15px;
+      gap: 10px;
+    }
+
+    .govt-logo {
+      width: 50px;
+      height: 50px;
+      background: var(--govt-white);
+      border-radius: 50%;
+      padding: 4px;
+      border: 2px solid var(--govt-gold);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      flex: 1;
+      text-align: center;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .header-title p {
+      margin: 3px 0 0 0;
+      opacity: 0.95;
+      font-size: 12px;
+      font-weight: 400;
+      font-family: 'Noto Sans Arabic', sans-serif;
+    }
+
+    /* ==== مرکزی مواد ==== */
+    .main-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 15px;
+      position: relative;
+    }
+
+    /* ==== لوگو سیکشن ==== */
+    .logo-section {
+      text-align: center;
+      margin: 15px 0 10px 0;
+      padding: 10px;
+      position: relative;
+    }
+
+    .main-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--govt-green);
+      box-shadow: 0 6px 15px rgba(0, 100, 0, 0.2);
+      background: var(--govt-white);
+      padding: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .main-logo:hover {
+      transform: scale(1.05);
+      border-color: var(--govt-gold);
+    }
+
+    /* ==== بینر - درست سائز ==== */
+    .banner-section {
+      text-align: center;
+      margin: 15px 0;
+      padding: 0 8px;
+    }
+
+    .first-banner {
+      width: 100%;
+      max-width: 100%;
+      height: 210px; /* ہائٹ بڑھائی */
+      border-radius: 15px;
+      object-fit: cover;
+      border: 2px solid var(--govt-gold);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .main-banner:hover {
+      transform: scale(1.01);
+    }
+   /* ==== بینر - درست سائز ==== */
+    .banner-section {
+      text-align: center;
+      margin: 15px 0;
+      padding: 0 8px;
+    }
+
+    .second-banner {
+      width: 100%;
+      max-width: 100%;
+      height: 150px; /* ہائٹ بڑھائی */
+      border-radius: 15px;
+      object-fit: cover;
+      border: 2px solid var(--govt-gold);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .main-banner:hover {
+      transform: scale(1.01);
+    }
+    /* ==== عنوانات ==== */
+    .main-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--govt-dark-green);
+      margin: 15px 0 20px 0;
+      padding: 0 10px;
+      line-height: 1.4;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .main-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      right: 50%;
+      transform: translateX(50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--govt-gold) 0%, var(--govt-light-gold) 100%);
+      border-radius: 2px;
+    }
+
+    /* ==== خصوصیات گرڈ - دو لائنوں میں 2x2 ==== */
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--govt-white) 0%, #F8FFF8 100%);
+      border-radius: 15px;
+      box-shadow: var(--govt-shadow);
+      margin: 20px 0;
+      border: 2px solid var(--govt-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .features-grid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 0%, rgba(212, 175, 55, 0.03) 100%);
+      z-index: 0;
+    }
+
+    .feature-card {
+      background: var(--govt-white);
+      padding: 15px 10px;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1.5px solid var(--govt-border);
+      box-shadow: 0 4px 8px rgba(0, 100, 0, 0.05);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      flex: 1 1 calc(50% - 12px); /* دو دو لائنوں میں */
+      min-width: 140px;
+      max-width: calc(50% - 12px);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 100, 0, 0.1);
+      border-color: var(--govt-green);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8FFF8 100%);
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: block;
+      color: var(--govt-green);
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+
+    .feature-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--govt-dark-green);
+      margin-bottom: 6px;
+      line-height: 1.3;
+      min-height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .feature-desc {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--govt-text-light);
+      font-weight: 400;
+      font-family: 'Noto Sans Arabic', sans-serif;
+    }
+
+    /* ==== پرائمری بٹن ==== */
+    .primary-btn {
+      background: linear-gradient(135deg, var(--govt-green) 0%, #008000 100%);
+      color: var(--govt-white);
+      border: none;
+      padding: 14px 25px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(0, 128, 0, 0.3);
+      width: 100%;
+      max-width: 280px;
+      margin: 20px auto;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .primary-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: translateX(-100%);
+    }
+
+    .primary-btn:hover::before {
+      animation: btn-shimmer 2s infinite;
+    }
+
+    @keyframes btn-shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    .primary-btn:hover {
+      background: linear-gradient(135deg, var(--govt-dark-green) 0%, var(--govt-green) 100%);
+      box-shadow: 0 10px 25px rgba(0, 128, 0, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .primary-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 15px rgba(0, 128, 0, 0.3);
+    }
+
+    /* ==== فارم ڈیزائن ==== */
+    .form-container {
+      background: linear-gradient(135deg, var(--govt-white) 0%, #FAFFFA 100%);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px auto;
+      box-shadow: var(--govt-shadow-lg);
+      border: 2px solid var(--govt-border);
+      width: 100%;
+      max-width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--govt-green) 0%, var(--govt-gold) 100%);
+    }
+
+    .form-step {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    .form-title {
+      font-size: 18px;
+      color: var(--govt-dark-green);
+      margin: 0 0 20px 0;
+      font-weight: 700;
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--govt-gold);
+      position: relative;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    /* ==== فارم فیلڈز ==== */
+    .form-group {
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--govt-dark-green);
+      font-size: 14px;
+      padding-right: 5px;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .required::after {
+      content: " *";
+      color: var(--govt-danger);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid #D4EDDA;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: var(--govt-white);
+      font-family: 'Noto Sans Arabic', sans-serif;
+      color: var(--govt-text);
+      direction: rtl;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--govt-green);
+      box-shadow: 0 0 0 3px rgba(0, 100, 0, 0.1);
+      background: #F8FFF8;
+    }
+
+    textarea.form-input {
+      min-height: 80px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* ==== فائل اپلوڈ ==== */
+    .file-upload-container {
+      margin-top: 8px;
+    }
+
+    .file-upload-box {
+      border: 1.5px dashed #C8E6C9;
+      border-radius: 10px;
+      padding: 18px 15px;
+      text-align: center;
+      background: #F8FFF8;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+    }
+
+    .file-upload-box:hover {
+      border-color: var(--govt-green);
+      background: #E8F5E8;
+      transform: translateY(-2px);
+    }
+
+    .file-upload-box input[type="file"] {
+      display: none;
+    }
+
+    .file-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--govt-text-light);
+      font-size: 13px;
+    }
+
+    .upload-icon {
+      font-size: 30px;
+      color: var(--govt-green);
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+
+    /* ==== چیک باکس (اقرار نامہ) ==== */
+    .declaration-box {
+      background: linear-gradient(135deg, #FFF3CD 0%, #FFEAA7 100%);
+      border: 2px solid var(--govt-warning);
+      border-radius: 12px;
+      padding: 15px;
+      margin: 20px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .declaration-box::before {
+      content: '⚠';
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 35px;
+      color: rgba(255, 193, 7, 0.1);
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--govt-green);
+    }
+
+    .declaration-text {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #856404;
+      text-align: right;
+      font-weight: 500;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    /* ==== کامیابی کارڈ (ٹوکن ڈسپلے) ==== */
+    .success-card {
+      background: linear-gradient(135deg, #D4EDDA 0%, #C3E6CB 100%);
+      border: 3px solid var(--govt-success);
+      border-radius: 15px;
+      padding: 20px 15px;
+      text-align: center;
+      margin: 25px 0;
+      box-shadow: 0 8px 20px rgba(40, 167, 69, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .success-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--govt-success) 0%, #20C997 100%);
+    }
+
+    .success-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--govt-dark-green);
+      margin-bottom: 12px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .token-display {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--govt-dark-green);
+      letter-spacing: 2px;
+      margin: 15px 0;
+      padding: 15px 12px;
+      background: var(--govt-white);
+      border-radius: 12px;
+      border: 3px dashed var(--govt-green);
+      direction: ltr;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+    }
+
+    .fee-display {
+      font-size: 28px;
+      font-weight: 800;
+      color: #D35400;
+      margin: 12px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .fee-note {
+      font-size: 13px;
+      color: var(--govt-text-light);
+      margin: 12px 0;
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 12px;
+      border-radius: 8px;
+      border-right: 3px solid var(--govt-gold);
+      font-weight: 500;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    /* ==== ادائیگی سیکشن ==== */
+    .payment-section {
+      background: linear-gradient(135deg, #FFF3CD 0%, #FFEAA7 100%);
+      border: 3px solid var(--govt-warning);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(255, 193, 7, 0.2);
+    }
+
+    .payment-title {
+      font-size: 18px;
+      color: #856404;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-align: center;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .payment-details {
+      background: var(--govt-white);
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px 0;
+      border: 2px solid var(--govt-warning);
+      text-align: center;
+    }
+
+    .payment-name {
+      font-weight: 700;
+      color: var(--govt-dark-green);
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .payment-account {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--govt-green);
+      margin: 12px 0;
+      direction: ltr;
+      letter-spacing: 1px;
+      padding: 10px;
+      background: #F8F9FA;
+      border-radius: 8px;
+      border: 2px solid #DEE2E6;
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, var(--govt-green) 0%, var(--govt-dark-green) 100%);
+      color: var(--govt-white);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 12px;
+      width: 100%;
+      max-width: 220px;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+      box-shadow: 0 4px 10px rgba(0, 100, 0, 0.2);
+    }
+
+    .copy-btn:hover {
+      background: linear-gradient(135deg, var(--govt-dark-green) 0%, #004000 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==== رقم ڈسپلے ==== */
+    .amount-display {
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+      border-radius: 12px;
+      border: 2px solid #2196F3;
+    }
+
+    .amount-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--govt-dark-green);
+      margin-bottom: 8px;
+      display: block;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .amount-value {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--govt-danger);
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+      margin: 8px 0;
+      display: block;
+    }
+
+    .amount-currency {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--govt-dark-green);
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    /* ==== ٹیکس وضاحتیں ==== */
+    .tax-explanation {
+      background: linear-gradient(135deg, #E8F4FF 0%, #D1E7FF 100%);
+      border: 2px solid var(--govt-green);
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px 0;
+      display: none;
+    }
+
+    .tax-explanation.active {
+      display: block;
+    }
+
+    .tax-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--govt-green);
+      margin-bottom: 12px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .tax-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--govt-text);
+      text-align: right;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    /* ==== انتباہ باکس ==== */
+    .warning-box {
+      background: linear-gradient(135deg, #F8D7DA 0%, #F5C6CB 100%);
+      border: 3px solid var(--govt-danger);
+      border-radius: 15px;
+      padding: 18px;
+      margin: 18px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .warning-box::before {
+      content: '⚠️';
+      position: absolute;
+      top: -12px;
+      right: 12px;
+      font-size: 50px;
+      color: rgba(220, 53, 69, 0.1);
+      z-index: 0;
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+
+    .warning-title {
+      color: var(--govt-danger);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .warning-text {
+      color: #721C24;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+      text-align: right;
+      font-weight: 500;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    /* ==== ٹائمر ==== */
+    .timer-box {
+      background: linear-gradient(135deg, #F8D7DA 0%, #F5C6CB 100%);
+      border: 3px solid var(--govt-danger);
+      border-radius: 15px;
+      padding: 18px;
+      margin: 18px 0;
+      text-align: center;
+      animation: pulse 2s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes pulse {
+      0% { border-color: var(--govt-danger); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.3); }
+      50% { border-color: #FF6B6B; box-shadow: 0 0 0 8px rgba(220, 53, 69, 0); }
+      100% { border-color: var(--govt-danger); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+    }
+
+    .timer-label {
+      font-size: 16px;
+      color: var(--govt-danger);
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .timer-display {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--govt-danger);
+      font-family: 'Courier New', monospace;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==== لوڈنگ اوورلے ==== */
+    #loadingOverlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      backdrop-filter: blur(8px);
+    }
+
+    .govt-spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #E9ECEF;
+      border-top: 6px solid var(--govt-green);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--govt-dark-green);
+      margin-bottom: 15px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .loading-message {
+      font-size: 15px;
+      color: var(--govt-text-light);
+      line-height: 1.5;
+      max-width: 280px;
+      margin: 0 auto 20px auto;
+      font-weight: 500;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .countdown {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--govt-green);
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      padding: 8px 15px;
+      background: var(--govt-white);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      border: 2px solid var(--govt-border);
+    }
+
+    /* ==== آخری مرحلہ ==== */
+    .final-step {
+      background: linear-gradient(135deg, #D4EDDA 0%, #C3E6CB 100%);
+      border-radius: 18px;
+      padding: 25px 18px;
+      margin: 20px 0;
+      box-shadow: var(--govt-shadow-lg);
+      border: 3px solid var(--govt-success);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-step::before {
+      content: '🎉';
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 45px;
+      opacity: 0.1;
+      z-index: 0;
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+
+    .success-icon {
+      font-size: 55px;
+      color: var(--govt-success);
+      margin-bottom: 20px;
+      animation: bounce 1s infinite alternate;
+      position: relative;
+      z-index: 1;
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-12px) scale(1.08); }
+    }
+
+    .final-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--govt-dark-green);
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 1;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .token-final-display {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--govt-dark-green);
+      letter-spacing: 2px;
+      margin: 15px 0;
+      padding: 15px;
+      background: var(--govt-white);
+      border-radius: 12px;
+      border: 3px dashed var(--govt-success);
+      direction: ltr;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+    }
+
+    .final-message {
+      font-size: 15px;
+      color: var(--govt-text);
+      line-height: 1.5;
+      margin: 20px 0;
+      position: relative;
+      z-index: 1;
+      font-weight: 500;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    /* ==== واٹس ایپ بٹن ==== */
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: var(--govt-white);
+      border: none;
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+      width: 100%;
+      max-width: 280px;
+      margin: 20px auto 12px auto;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .whatsapp-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      transform: translateX(-100%);
+    }
+
+    .whatsapp-btn:hover::before {
+      animation: btn-shimmer 1.5s infinite;
+    }
+
+    .whatsapp-btn:hover {
+      background: linear-gradient(135deg, #128C7E 0%, #075E54 100%);
+      box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .whatsapp-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    /* ==== فوٹر (ایک لائن میں چھوٹے باکسز) ==== */
+    .govt-footer {
+      background: linear-gradient(90deg, #1A331A 0%, #2D4D2D 100%);
+      color: var(--govt-white);
+      padding: 25px 15px;
+      margin-top: 30px;
+      text-align: center;
+      border-top: 4px solid var(--govt-gold);
+      width: 100%;
+      position: relative;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 5px;
+      margin-bottom: 20px;
+      padding: 0 5px;
+      overflow-x: auto;
+    }
+
+    .footer-link {
+      color: #D4EDDA;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+      white-space: nowrap;
+      min-width: 100px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .footer-link:hover {
+      color: var(--govt-white);
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .footer-text {
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.9;
+      line-height: 1.5;
+      color: #C8E6C9;
+      max-width: 100%;
+      margin-right: auto;
+      margin-left: auto;
+      font-weight: 500;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+    }
+
+    .copyright {
+      font-size: 12px;
+      color: #D4EDDA;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.1);
+      font-family: 'Jameel Noori Nastaleeq', serif;
+      font-weight: 500;
+    }
+
+    /* ==== ایرر میسجز ==== */
+    .error-message {
+      background: linear-gradient(135deg, #F8D7DA 0%, #F5C6CB 100%);
+      color: #721C24;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid var(--govt-danger);
+      margin: 15px 0;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-message::before {
+      content: '❌';
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      font-size: 25px;
+      opacity: 0.2;
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+
+    /* ==== رسپانسو ڈیزائن ==== */
+    @media (max-width: 480px) {
+      html {
+        font-size: 13px;
+      }
+      
+      .header-title h1 {
+        font-size: 16px;
+      }
+      
+      .header-title p {
+        font-size: 11px;
+      }
+      
+      .main-title {
+        font-size: 18px;
+      }
+      
+      .features-grid {
+        gap: 8px;
+        padding: 12px;
+      }
+      
+      .feature-card {
+        padding: 12px 8px;
+        flex: 1 1 calc(50% - 8px);
+        max-width: calc(50% - 8px);
+      }
+      
+      .feature-heading {
+        font-size: 13px;
+        min-height: 30px;
+      }
+      
+      .feature-desc {
+        font-size: 11px;
+      }
+      
+      .form-container {
+        padding: 15px;
+      }
+      
+      .form-input {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      
+      .primary-btn {
+        padding: 12px 20px;
+        font-size: 15px;
+        max-width: 250px;
+      }
+      
+      .token-display {
+        font-size: 18px;
+        padding: 12px 10px;
+      }
+      
+      .payment-account {
+        font-size: 18px;
+      }
+      
+      .amount-value {
+        font-size: 26px;
+      }
+      
+      .timer-display {
+        font-size: 26px;
+      }
+      
+      .footer-links {
+        gap: 4px;
+      }
+      
+      .footer-link {
+        font-size: 10px;
+        padding: 5px 6px;
+        min-width: 90px;
+      }
+      
+      .main-banner {
+        height: 160px;
+      }
+      
+      .whatsapp-btn {
+        padding: 14px 24px;
+        font-size: 16px;
+        max-width: 250px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      html {
+        font-size: 12px;
+      }
+      
+      .header-container {
+        padding: 0 10px;
+      }
+      
+      .govt-logo {
+        width: 45px;
+        height: 45px;
+      }
+      
+      .main-logo {
+        width: 90px;
+        height: 90px;
+      }
+      
+      .main-banner {
+        height: 140px;
+      }
+      
+      .feature-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      
+      .primary-btn, .whatsapp-btn {
+        font-size: 14px;
+        padding: 10px 18px;
+      }
+      
+      .token-display {
+        font-size: 16px;
+      }
+      
+      .amount-value {
+        font-size: 24px;
+      }
+      
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+      }
+      
+      .footer-link {
+        width: auto;
+        flex: 1;
+        min-width: 80px;
+        font-size: 9px;
+        padding: 4px 5px;
+      }
+    }
+
+    /* ==== ٹک ٹاک براؤزر آپٹیمائزیشن ==== */
+    @supports (-webkit-touch-callout: none) {
+      body {
+        min-height: -webkit-fill-available;
+      }
+      
+      .main-container {
+        min-height: -webkit-fill-available;
+      }
+      
+      .primary-btn, .whatsapp-btn, .copy-btn {
+        -webkit-appearance: none;
+      }
+    }
+
+    /* ==== یوٹیلیٹی کلاسز ==== */
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 8px; }
+    .mt-2 { margin-top: 15px; }
+    .mt-3 { margin-top: 22px; }
+    .mb-1 { margin-bottom: 8px; }
+    .mb-2 { margin-bottom: 15px; }
+    .mb-3 { margin-bottom: 22px; }
+    .hidden { display: none !important; }
+    .visible { display: block !important; }
+    .fade-in { animation: fadeIn 0.5s ease; }
+    .urdu-text { font-family: 'Jameel Noori Nastaleeq', serif; }
+    .english-text { font-family: 'Inter', sans-serif; }
+    
+    /* ==== Unicode Character Fix ==== */
+    .unicode-fix {
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', 'Jameel Noori Nastaleeq', sans-serif;
+    }
+    
+    /* ==== Fix for Copyright Symbol ==== */
+    .copyright-symbol {
+      font-family: 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- سرکاری ہیڈر -->
+  <header class="govt-header">
+    <div class="header-container">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZxYIT22kPRuCJXKW7TIRBfiHPu7AYZll8hB1WEKc0h2eRDxIhmz7d7Pz6n8Tmgt9cpt-cBjrwISSYQjCc4gr2cLHAMwGbHf-2eNQ_T8fHo3C_4Y4DlAKsvyh-iGazow9Nr83F18lifSrn_oLNgdamo43Xe50iQfVd_7BrsGCTWY-URRsW77_Sa31-tuIJ/s320/WhatsApp%20Image%202026-01-09%20at%2012.09.28%20PM.jpeg" 
+           alt="سرکاری لوگو" class="govt-logo">
+      <div class="header-title">
+        <h1 class="urdu-text">پرواز کارڈ - سرکاری رجسٹریشن پورٹل</h1>
+        <p class="urdu-text">حکومت پاکستان - آن لائن سروسز ڈیپارٹمنٹ</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- لوڈنگ اوورلے -->
+  <div id="loadingOverlay">
+    <div class="govt-spinner"></div>
+    <h3 class="loading-title urdu-text" id="loadingTitle">براہ مہربانی انتظار کریں</h3>
+    <p class="loading-message urdu-text" id="loadingMessage"></p>
+    <div class="countdown" id="countdown">3</div>
+  </div>
+
+  <!-- مرکزی مواد -->
+  <main class="main-container">
+    <!-- تعارف سیکشن -->
+    <section id="introSection">
+      <div class="logo-section">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZxYIT22kPRuCJXKW7TIRBfiHPu7AYZll8hB1WEKc0h2eRDxIhmz7d7Pz6n8Tmgt9cpt-cBjrwISSYQjCc4gr2cLHAMwGbHf-2eNQ_T8fHo3C_4Y4DlAKsvyh-iGazow9Nr83F18lifSrn_oLNgdamo43Xe50iQfVd_7BrsGCTWY-URRsW77_Sa31-tuIJ/s320/WhatsApp%20Image%202026-01-09%20at%2012.09.28%20PM.jpeg" 
+             alt="پرواز کارڈ سرکاری لوگو" class="main-logo">
+      </div>
+
+      <h1 class="main-title urdu-text">پرواز کارڈ - سرکاری آن لائن رجسٹریشن</h1>
+      
+      <!-- چار باکسز دو لائنوں میں (2x2) -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon unicode-fix">💰</span>
+          <div class="feature-heading urdu-text">قرض کی سہولت</div>
+          <div class="feature-desc">50,000 تا 3,000,000 روپے</div>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon unicode-fix">📝</span>
+          <div class="feature-heading urdu-text">آسان اقساط</div>
+          <div class="feature-desc urdu-text">کم ماہانہ ادائیگیاں</div>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon unicode-fix">⚡</span>
+          <div class="feature-heading urdu-text">تیز عمل</div>
+          <div class="feature-desc urdu-text">منٹوں میں درخواست مکمل</div>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon unicode-fix">🌐</span>
+          <div class="feature-heading urdu-text">ملک بھر میں</div>
+          <div class="feature-desc urdu-text">تمام پاکستانی شہری اہل</div>
+        </div>
+      </div>
+
+      <!-- بینر - درست سائز -->
+      <div class="banner-section">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEix_McZ6KerjqQ0j_d2zsNcSDULfFM0s_OEM4GZFr2o_toOH-5AmUtKCzkrW2sxpnn8KXSl41uikoPBAd3STfGTwH_S9foOU4XNg5_9w3SHP9IusJj6zIvePljnJh4O6nqFOHYeVFnUcJcR_kaHnnM-JpvMCowmCI7ohX3ISnRRafOjCctinjuay9DedOc9/w512-h272/parwaz-card-registration-online-cm-punjab-optimized-1.jpg" 
+             alt="پرواز کارڈ بینر" class="first-banner">
+      </div>
+      
+      <button class="primary-btn" onclick="showFormSection()">
+        درخواست جمع کروائیں
+      </button>
+    </section>
+
+    <!-- فارم سیکشن -->
+    <section id="formSection" class="hidden">
+      <!-- مرحلہ ۱: درخواست فارم -->
+      <div class="form-container form-step active" id="step1">
+        <div class="logo-section">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJCGCAtk1TzxvwZp79Jodc2-4C2Dp5OT8xpylj2Lrel2wPXQpRcpadSmnWhPkQhV41ALR-WqWW3K9wCQbmGrRjIEUsMdNb5-0c1LzbvznBVi0wLou2rHZ88XJxjX_OMilMYIOhI7oQG_x8L9pyBy0bQlO4zYRtDBUHPsscdqlKy2L7gfx_VsKWmSnXa2-h/s1600/images.jfif"
+               alt="درخواست فارم لوگو" class="main-logo">
+        </div>
+
+        <h2 class="form-title urdu-text">پرواز کارڈ درخواست فارم</h2>
+
+        <div id="error1" class="error-message"></div>
+
+        <div class="form-group">
+          <label for="fullName" class="form-label urdu-text required">مکمل نام</label>
+          <input type="text" id="fullName" class="form-input" placeholder="اپنا مکمل نام درج کریں">
+        </div>
+
+        <div class="form-group">
+          <label for="fatherName" class="form-label urdu-text required">والد کا نام</label>
+          <input type="text" id="fatherName" class="form-input" placeholder="والد کا نام درج کریں">
+        </div>
+
+        <div class="form-group">
+          <label for="dateOfBirth" class="form-label urdu-text required">تاریخ پیدائش</label>
+          <input type="date" id="dateOfBirth" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label for="cnic" class="form-label urdu-text required">قومی شناختی کارڈ نمبر</label>
+          <input type="text" id="cnic" class="form-input" placeholder="XXXXX-XXXXXXX-X">
+        </div>
+
+        <div class="form-group">
+          <label for="mobile" class="form-label urdu-text required">موبائل نمبر</label>
+          <input type="text" id="mobile" class="form-input" placeholder="03XX-XXXXXXX">
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label urdu-text">ای میل ایڈریس</label>
+          <input type="email" id="email" class="form-input" placeholder="example@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="currentAddress" class="form-label urdu-text required">موجودہ پتہ</label>
+          <textarea id="currentAddress" class="form-input" placeholder="اپنا موجودہ پتہ درج کریں"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label urdu-text required">شناختی کارڈ کی تصاویر</label>
+          <div class="file-upload-container">
+            <div class="file-upload-box">
+              <label class="file-label">
+                <span class="upload-icon unicode-fix">📷</span>
+                <span class="urdu-text">شناختی کارڈ فرنٹ سائیڈ</span>
+                <input type="file" id="cnicFront" accept="image/*">
+              </label>
+            </div>
+            <div class="file-upload-box mt-1">
+              <label class="file-label">
+                <span class="upload-icon unicode-fix">📷</span>
+                <span class="urdu-text">شناختی کارڈ بیک سائیڈ</span>
+                <input type="file" id="cnicBack" accept="image/*">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label urdu-text required">ذاتی تصویر</label>
+          <div class="file-upload-box">
+            <label class="file-label">
+              <span class="upload-icon unicode-fix">👤</span>
+              <span class="urdu-text">پاسپورٹ سائز تصویر</span>
+              <input type="file" id="passportPhoto" accept="image/*">
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="education" class="form-label urdu-text required">تعلیمی قابلیت</label>
+          <select id="education" class="form-input">
+            <option value="">-- منتخب کریں --</option>
+            <option value="میٹرک">میٹرک</option>
+            <option value="انٹرمیڈیٹ">انٹرمیڈیٹ</option>
+            <option value="بیچلر">بیچلر</option>
+            <option value="ماسٹرز">ماسٹرز</option>
+            <option value="پی ایچ ڈی">پی ایچ ڈی</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="profession" class="form-label urdu-text required">پیشہ</label>
+          <input type="text" id="profession" class="form-input" placeholder="اپنا پیشہ درج کریں">
+        </div>
+
+        <div class="form-group">
+          <label for="monthlyIncome" class="form-label urdu-text required">ماہانہ آمدنی</label>
+          <select id="monthlyIncome" class="form-input">
+            <option value="">-- منتخب کریں --</option>
+            <option value="25000سےکم">25,000 سے کم</option>
+            <option value="25000-50000">25,000 - 50,000</option>
+            <option value="50000-100000">50,000 - 100,000</option>
+            <option value="100000-200000">100,000 - 200,000</option>
+            <option value="200000سےزیادہ">200,000 سے زیادہ</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="loanAmount" class="form-label urdu-text required">مطلوبہ قرض کی رقم</label>
+          <select id="loanAmount" class="form-input">
+            <option value="">-- منتخب کریں --</option>
+            <option value="50000">50,000 روپے</option>
+            <option value="100000">100,000 روپے</option>
+            <option value="250000">250,000 روپے</option>
+            <option value="500000">500,000 روپے</option>
+            <option value="1000000">1,000,000 روپے</option>
+            <option value="2000000">2,000,000 روپے</option>
+            <option value="3000000">3,000,000 روپے</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="loanPurpose" class="form-label urdu-text required">قرض کا مقصد</label>
+          <textarea id="loanPurpose" class="form-input" placeholder="قرض لینے کا مقصد تفصیل سے درج کریں"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="preferredCountry" class="form-label urdu-text required">ترجیحی ملک / شعبہ</label>
+          <input type="text" id="preferredCountry" class="form-input" placeholder="مثال: سعودی عرب، دبئی">
+        </div>
+
+        <!-- اقرار نامہ چیک باکس -->
+        <div class="declaration-box">
+          <div class="checkbox-group">
+            <input type="checkbox" id="declarationCheck" required>
+            <label for="declarationCheck" class="declaration-text urdu-text">
+              میں حلفاً اقرار کرتا/کرتی ہوں کہ اوپر دی گئی تمام معلومات درست اور مکمل ہیں۔ میں جانتا/جانتی ہوں کہ غلط معلومات فراہم کرنے پر میری درخواست مسترد ہو سکتی ہے اور میرے خلاف قانونی کارروائی ہو سکتی ہے۔
+            </label>
+          </div>
+        </div>
+
+        <!-- انتباہ باکس -->
+        <div class="warning-box">
+          <div class="warning-title urdu-text unicode-fix">⚠ اہم ہدایات</div>
+          <div class="warning-text">• تمام معلومات درست اور مکمل درج کریں</div>
+          <div class="warning-text">• تصاویر واضح اور پڑھی جا سکنے والی ہوں</div>
+          <div class="warning-text">• غلط معلومات دینے پر درخواست مسترد ہو گی</div>
+          <div class="warning-text">• قومی شناختی کارڈ کی تصاویر واضح ہونی چاہئیں</div>
+        </div>
+
+        <!-- فارم والا بینر - درست سائز -->
+        <div class="banner-section">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiiTPeKz4nLf6_CPZG_nVkfE8CFxI86mucSioVHaRa5RVCqjWsI9u1KRACjLe9qPa29cwDrURyEQKePedAYm8Teay8Cyt3M_AMC8USYfDF1aLVJtUNpQwC7isPsfaFJPz5Z7CmfFHglt6ta964lbUqUpwpRbiOF9ewludyvSjEDXSh124gdJaUNScM6QkqT/s800/parwaz-card.jpg" 
+               alt="پرواز کارڈ بینر" class="second-banner">
+        </div>
+
+        <button class="primary-btn" onclick="validateAndSubmitStep1()">
+          درخواست جمع کروائیں
+        </button>
+      </div>
+
+      <!-- مرحلہ ۲: ٹوکن اور فیس -->
+      <div class="form-container form-step" id="step2">
+        <div class="success-card">
+          <h2 class="success-title urdu-text">درخواست کامیابی سے جمع ہو گئی</h2>
+          
+          <div class="mt-2 mb-2" style="font-size: 14px; color: var(--govt-text);">
+            معزز صارف! آپ کی درخواست وصول کر لی گئی ہے۔
+          </div>
+
+          <div class="token-display urdu-text" id="tokenNumber">
+            پرواز کارڈ-000000
+          </div>
+
+          <div class="mt-2" style="font-size: 16px; font-weight: 700; color: var(--govt-text);">
+            کل فیس:
+          </div>
+          <div class="fee-display" id="feeAmount">
+            2,500 روپے
+          </div>
+
+          <div class="fee-note urdu-text" id="feeNote">
+            نوٹ: یہ 2,500 روپے ایپلیکیشن پروسیسنگ فیس ہے۔ یہ فیس درخواست کی پروسیسنگ، تصدیق اور منظوری کے عمل کے لیے ہے۔
+          </div>
+
+          <div class="mt-2" style="font-size: 12px; color: var(--govt-text-light);">
+            براہ کرم ٹوکن نمبر اور فیس نوٹ کر لیں
+          </div>
+
+          <button class="primary-btn mt-3" onclick="goToPaymentStep()">
+            فیس ادا کریں
+          </button>
+        </div>
+      </div>
+
+      <!-- مرحلہ ۳: ادائیگی -->
+      <div class="form-container form-step" id="step3">
+        <div class="timer-box" id="timerContainer">
+          <div class="timer-label urdu-text">ٹوکن کینسل ہونے کا وقت</div>
+          <div class="timer-display" id="timeDisplay">30:00</div>
+        </div>
+
+        <div class="error-message" id="failedBox">
+          <div id="failedMsgText"></div>
+        </div>
+
+        <h2 class="form-title urdu-text">فیس کی ادائیگی</h2>
+
+        <div class="success-card" id="successMsgBox" style="display: none;">
+          <div class="urdu-text" id="successMsg"></div>
+        </div>
+
+        <div class="payment-section">
+          <div class="payment-title urdu-text">JAZZ CASH – NASIR ABBAS</div>
+          
+          <div class="payment-details">
+            <div class="payment-name urdu-text">اکاؤنٹ نمبر</div>
+            <div class="payment-account" id="accountNumber">03239961570</div>
+            <button class="copy-btn" onclick="copyAccountNumber()">
+              <span class="urdu-text">نمبر کاپی کریں</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="amount-display">
+          <span id="paymentReasonLabel" class="amount-label urdu-text"></span>
+          <span class="amount-value" id="currentAmountDisplay">2,500</span>
+          <span class="amount-currency urdu-text">روپے</span>
+        </div>
+
+        <!-- ٹیکس وضاحتیں -->
+        <div class="tax-explanation" id="taxExplanation1">
+          <div class="tax-title">
+            <span class="unicode-fix">💰</span>
+            <span class="urdu-text">ایپلیکیشن پروسیسنگ فیس</span>
+          </div>
+          <div class="tax-desc urdu-text">
+            یہ فیس درخواست کی مکمل پروسیسنگ، ڈیٹا تصدیق، بیک گراؤنڈ چیک، اور سسٹم میں داخلے کے لیے واجب الادا ہے۔ یہ فیس غیر واپس شدہ (غیر ریفنڈایبل) ہے۔
+          </div>
+        </div>
+
+        <div class="tax-explanation" id="taxExplanation2" style="display: none;">
+          <div class="tax-title">
+            <span class="unicode-fix">✅</span>
+            <span class="urdu-text">ایپلیکیشن اپروول فیس</span>
+          </div>
+          <div class="tax-desc urdu-text">
+            آپ کی درخواست کی ابتدائی کامیابی کے بعد، یہ فیس فائنل اپروول اور ڈاکومنٹیشن کے لیے واجب الادا ہے۔ یہ فیس سرکاری فائلوں کی تیاری اور منظوری کے عمل کی ہے۔
+          </div>
+        </div>
+
+        <div class="tax-explanation" id="taxExplanation3" style="display: none;">
+          <div class="tax-title">
+            <span class="unicode-fix">🏛️</span>
+            <span class="urdu-text">جی ایس ٹی (GST) ٹیکس</span>
+          </div>
+          <div class="tax-desc urdu-text">
+            حکومت پاکستان کے قوانین کے تحت تمام مالی لین دین پر 18% جی ایس ٹی ٹیکس واجب الادا ہے۔ یہ ٹیکس وفاقی حکومت کو جمع کروایا جاتا ہے۔
+          </div>
+        </div>
+
+        <div class="tax-explanation" id="taxExplanation4" style="display: none;">
+          <div class="tax-title">
+            <span class="unicode-fix">💼</span>
+            <span class="urdu-text">ایف بی آر ریفنڈ ایبل ٹیکس</span>
+          </div>
+          <div class="tax-desc urdu-text">
+            یہ ایک واپس شدہ (ریفنڈایبل) ٹیکس ہے جو سیکیورٹی کے طور پر جمع کروایا جاتا ہے۔ آپ کی درخواست کی حتمی منظوری کے بعد یہ پوری رقم واپس کر دی جائے گی۔
+          </div>
+          <div class="warning-text mt-2">
+            نوٹ: 35,700 روپے آپ کو درخواست کی حتمی منظوری کے بعد واپس کر دیے جائیں گے۔
+          </div>
+        </div>
+
+        <div class="warning-box">
+          <div class="warning-title urdu-text unicode-fix">⚠ ضروری انتباہ</div>
+          <div class="warning-text">
+            براہ کرم <b><span id="warningAmount">2,500</span> روپے</b> کی رقم بھیج کر <b>نیا سکرین شاٹ</b> اپلوڈ کریں۔
+          </div>
+          <div class="warning-text">
+            اگر آپ غلط یا پرانا سکرین شاٹ، یا پرانی TRX آئی ڈی فراہم کریں گے، تو آپ کی درخواست مسترد ہو سکتی ہے۔
+          </div>
+          <div class="warning-text">
+            اگلی دفعہ کے لیے آپ کسی قسم کی سرکاری درخواست نہیں دے سکیں گے۔
+          </div>
+          <div class="warning-text">
+            آپ کا شناختی کارڈ بلیک لسٹ ہو سکتا ہے۔
+          </div>
+          <div class="warning-text">
+            آپ کے خلاف قانونی کارروائی ہو سکتا ہے۔
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tid" class="form-label urdu-text required">ٹرانزیکشن آئی ڈی (TID)</label>
+          <input type="text" id="tid" class="form-input" placeholder="TRX آئی ڈی درج کریں">
+          <small class="urdu-text" style="color: var(--govt-text-light); display: block; margin-top: 5px; font-size: 11px;">
+            بینک یا جاز کیش کی ٹرانزیکشن آئی ڈی درج کریں
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label urdu-text required">ادائیگی کا سکرین شاٹ</label>
+          <div class="file-upload-box">
+            <label class="file-label" id="screenshotLabel">
+              <span class="upload-icon unicode-fix">📸</span>
+              <span class="urdu-text" id="screenshotText">سکرین شاٹ اپلوڈ کریں</span>
+              <input type="file" id="paymentScreenshot" accept="image/*" onchange="clearScreenshotCache()">
+            </label>
+          </div>
+        </div>
+
+        <div id="error3" class="error-message"></div>
+
+        <button class="primary-btn" onclick="processPayment()">
+          ادائیگی کی تصدیق کریں
+        </button>
+      </div>
+
+      <!-- مرحلہ ۴: آخری مرحلہ -->
+      <div class="form-container form-step" id="step4">
+        <div class="final-step">
+          <div class="success-icon unicode-fix">✅</div>
+          
+          <h2 class="final-title urdu-text">مبارک ہو!</h2>
+          
+          <div class="final-message urdu-text">
+            معزز <span id="finalUserName" style="color: var(--govt-green); font-weight: 700;"></span><br>
+            آپ کا سارا پروسیس مکمل ہو چکا ہے۔
+          </div>
+
+          <div class="mt-2 mb-1" style="font-size: 16px; color: var(--govt-text); font-weight: 600;">
+            آپ کا پرواز کارڈ ٹوکن نمبر
+          </div>
+          <div class="token-final-display" id="finalTokenNumber">پرواز کارڈ-000000</div>
+
+          <div class="warning-box mt-3">
+            <div class="warning-title urdu-text unicode-fix">📞 اگلا مرحلہ</div>
+            <div class="warning-text">
+              معزز <span id="refundUserName"></span>، اب نیچے والے بٹن پر کلک کریں اور اپنی رقم <b>35,700 روپے</b> واٹس ایپ پر حاصل کریں۔
+            </div>
+          </div>
+
+          <button class="whatsapp-btn" onclick="sendFinalWhatsApp()">
+            <span class="english-text unicode-fix">📱 Get Refund on WhatsApp</span><br>
+            <small style="font-size: 13px; opacity: 0.9;">35,700 روپے واپس حاصل کریں</small>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- سرکاری فوٹر - ایک لائن میں چھوٹے باکسز -->
+  <footer class="govt-footer">
+    <div class="footer-links">
+      <a class="footer-link">رازداری کی پالیسی</a>
+      <a class="footer-link">خدمات کی شرائط</a>
+      <a class="footer-link">ہم سے رابطہ کریں</a>
+      <a class="footer-link">عمومی سوالات</a>
+      <a class="footer-link">شکایت پورٹل</a>
+    </div>
+    
+    <div class="footer-text urdu-text">
+      پرواز کارڈ - حکومت پاکستان کی ایک سرکاری سروس<br>
+      تمام حقوق محفوظ ہیں
+    </div>
+    
+    <div class="copyright">
+      <span class="copyright-symbol">©</span> 2024 پرواز کارڈ سرکاری رجسٹریشن پورٹل - حکومت پاکستان
+    </div>
+  </footer>
+
+  <script>
+    // ==== سرکاری ترتیب ====
+    const GOVT_CONFIG = {
+      ACCOUNT_NUMBER: "03239961570",
+      WHATSAPP_AGENT: "923400813177",
+      PROCESSING_FEE: 2500,
+      APPROVAL_FEE: 9500,
+      GST_TAX: 13500,
+      REFUNDABLE_TAX: 35700,
+      TIMER_SECONDS: 1800,
+      TOKEN_PREFIX: "پرواز کارڈ-"
+    };
+
+    // ==== عالمی حالت ====
+    let userInfo = {};
+    let currentStep = 1;
+    let paymentStage = 0;
+    let timerInterval;
+    let remainingTime = GOVT_CONFIG.TIMER_SECONDS;
+    let currentScreenshot = null;
+
+    // ==== ابتدائی ترتیب ====
+    document.addEventListener('DOMContentLoaded', function() {
+      // سال اپڈیٹ کریں
+      const currentYear = new Date().getFullYear();
+      const copyrightEl = document.querySelector('.copyright');
+      if (copyrightEl) {
+        copyrightEl.innerHTML = '<span class="copyright-symbol">©</span> ' + currentYear + ' پرواز کارڈ سرکاری رجسٹریشن پورٹل - حکومت پاکستان';
+      }
+      
+      // فائل ان پٹ ایونٹ لسٹنرز سیٹ اپ کریں
+      setupFileInputs();
+      
+      // فارم تصدیق سیٹ اپ کریں
+      setupFormValidation();
+      
+      // پہلے مرحلے کے علاوہ تمام مخفی کریں
+      showStep(1);
+    });
+
+    // ==== فائل ان پٹ ہینڈلنگ ====
+    function setupFileInputs() {
+      document.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', function(e) {
+          const file = this.files[0];
+          if (file) {
+            const label = this.parentElement;
+            const textSpan = label.querySelector('.urdu-text');
+            if (textSpan) {
+              const fileName = file.name.length > 20 ? file.name.substring(0, 20) + '...' : file.name;
+              textSpan.textContent = fileName;
+              textSpan.style.color = '#28a745';
+              textSpan.style.fontWeight = '600';
+            }
+          }
+        });
+      });
+    }
+
+    function clearScreenshotCache() {
+      currentScreenshot = null;
+      const textSpan = document.getElementById('screenshotText');
+      if (textSpan) {
+        textSpan.textContent = 'نیا سکرین شاٹ اپلوڈ کریں';
+        textSpan.style.color = '';
+        textSpan.style.fontWeight = '';
+      }
+    }
+
+    // ==== فارم تصدیق ====
+    function setupFormValidation() {
+      // CNIC فارمیٹنگ
+      const cnicInput = document.getElementById('cnic');
+      if (cnicInput) {
+        cnicInput.addEventListener('input', function(e) {
+          let value = e.target.value.replace(/[^\d-]/g, '');
+          if (value.length > 5 && !value.includes('-')) {
+            value = value.substring(0, 5) + '-' + value.substring(5);
+          }
+          if (value.length > 13 && value.includes('-')) {
+            value = value.substring(0, 13) + '-' + value.substring(13, 14);
+          }
+          if (value.length > 15) {
+            value = value.substring(0, 15);
+          }
+          e.target.value = value;
+        });
+      }
+
+      // موبائل فارمیٹنگ
+      const mobileInput = document.getElementById('mobile');
+      if (mobileInput) {
+        mobileInput.addEventListener('input', function(e) {
+          let value = e.target.value.replace(/\D/g, '');
+          if (value.length > 0) {
+            value = value.substring(0, 11);
+            if (value.length > 4) {
+              value = value.substring(0, 4) + '-' + value.substring(4);
+            }
+          }
+          e.target.value = value;
+        });
+      }
+
+      // اقرار چیک باکس تصدیق
+      const declarationCheck = document.getElementById('declarationCheck');
+      if (declarationCheck) {
+        declarationCheck.addEventListener('change', function() {
+          const submitBtn = document.querySelector('#step1 .primary-btn');
+          if (submitBtn) {
+            if (this.checked) {
+              submitBtn.disabled = false;
+              submitBtn.style.opacity = '1';
+            } else {
+              submitBtn.disabled = true;
+              submitBtn.style.opacity = '0.7';
+            }
+          }
+        });
+      }
+    }
+
+    // ==== سیکشن مینجمنٹ ====
+    function showFormSection() {
+      const introSection = document.getElementById('introSection');
+      const formSection = document.getElementById('formSection');
+      
+      if (introSection && formSection) {
+        introSection.classList.add('hidden');
+        formSection.classList.remove('hidden');
+        showStep(1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function showStep(stepNumber) {
+      // تمام مراحل مخفی کریں
+      document.querySelectorAll('.form-step').forEach(step => {
+        step.classList.remove('active');
+      });
+      
+      // مطلوبہ مرحلہ دکھائیں
+      const stepElement = document.getElementById(`step${stepNumber}`);
+      if (stepElement) {
+        stepElement.classList.add('active');
+        currentStep = stepNumber;
+      }
+      
+      // اوپر اسکرول کریں
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==== مرحلہ ۱ تصدیق ====
+    function validateAndSubmitStep1() {
+      const requiredFields = [
+        'fullName', 'fatherName', 'dateOfBirth',
+        'cnic', 'mobile',
+        'currentAddress', 'education', 'profession',
+        'monthlyIncome', 'loanAmount', 'loanPurpose',
+        'preferredCountry'
+      ];
+
+      const errorBox = document.getElementById('error1');
+      if (errorBox) {
+        errorBox.style.display = 'none';
+        errorBox.innerHTML = '';
+      }
+
+      // اقرار چیک کریں
+      const declarationCheck = document.getElementById('declarationCheck');
+      if (!declarationCheck || !declarationCheck.checked) {
+        if (errorBox) {
+          errorBox.innerHTML = '<div class="urdu-text">• براہ کرم اقرار نامہ قبول کریں</div>';
+          errorBox.style.display = 'block';
+          errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      let hasError = false;
+      let errorMessages = [];
+
+      // ضروری فیلڈز چیک کریں
+      requiredFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (!field || !field.value.trim()) {
+          hasError = true;
+          const label = document.querySelector(`label[for="${fieldId}"]`);
+          if (label) {
+            const urduText = label.textContent || 'فیلڈ';
+            errorMessages.push(`${urduText.replace(' *', '')} درج کریں`);
+          }
+        }
+      });
+
+      // فائل اپلوڈز چیک کریں
+      const requiredFiles = ['cnicFront', 'cnicBack', 'passportPhoto'];
+      requiredFiles.forEach(fileId => {
+        const fileInput = document.getElementById(fileId);
+        if (!fileInput || !fileInput.files.length) {
+          hasError = true;
+          let fileLabel = '';
+          switch(fileId) {
+            case 'cnicFront': fileLabel = 'شناختی کارڈ فرنٹ سائیڈ'; break;
+            case 'cnicBack': fileLabel = 'شناختی کارڈ بیک سائیڈ'; break;
+            case 'passportPhoto': fileLabel = 'پاسپورٹ سائز تصویر'; break;
+          }
+          errorMessages.push(`${fileLabel} اپلوڈ کریں`);
+        }
+      });
+
+      // CNIC فارمیٹ تصدیق
+      const cnicValue = document.getElementById('cnic')?.value.trim();
+      if (cnicValue && !/^\d{5}-\d{7}-\d{1}$/.test(cnicValue)) {
+        hasError = true;
+        errorMessages.push('درست CNIC نمبر درج کریں (فارمیٹ: 12345-1234567-1)');
+      }
+
+      // موبائل فارمیٹ تصدیق
+      const mobileValue = document.getElementById('mobile')?.value.trim();
+      if (mobileValue && !/^03\d{2}-\d{7}$/.test(mobileValue)) {
+        hasError = true;
+        errorMessages.push('درست موبائل نمبر درج کریں (فارمیٹ: 0300-1234567)');
+      }
+
+      // اگر خرابیاں ہوں
+      if (hasError && errorBox) {
+        errorBox.innerHTML = errorMessages.map(msg => `<div class="urdu-text">• ${msg}</div>`).join('');
+        errorBox.style.display = 'block';
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // صارف ڈیٹا محفوظ کریں
+      userInfo = {
+        fullName: document.getElementById('fullName')?.value.trim() || '',
+        fatherName: document.getElementById('fatherName')?.value.trim() || '',
+        dateOfBirth: document.getElementById('dateOfBirth')?.value || '',
+        cnic: document.getElementById('cnic')?.value.trim() || '',
+        mobile: document.getElementById('mobile')?.value.trim() || '',
+        email: document.getElementById('email')?.value.trim() || '',
+        currentAddress: document.getElementById('currentAddress')?.value.trim() || '',
+        education: document.getElementById('education')?.value || '',
+        profession: document.getElementById('profession')?.value.trim() || '',
+        monthlyIncome: document.getElementById('monthlyIncome')?.value || '',
+        loanAmount: document.getElementById('loanAmount')?.value || '',
+        loanPurpose: document.getElementById('loanPurpose')?.value.trim() || '',
+        preferredCountry: document.getElementById('preferredCountry')?.value.trim() || '',
+        token: generateToken(),
+        applicationDate: new Date().toLocaleDateString('ur-PK', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        })
+      };
+
+      // لوڈنگ دکھائیں فارم جمع کرتے وقت
+      showLoading('درخواست جمع ہو رہی ہے', 'آپ کی درخواست کی تصدیق کی جا رہی ہے', 3);
+      
+      // 3 سیکنڈ بعد مرحلہ 2 دکھائیں
+      setTimeout(() => {
+        hideLoading();
+        showStep(2);
+        
+        // ٹوکن اور فیس دکھائیں
+        const tokenNumberEl = document.getElementById('tokenNumber');
+        const feeAmountEl = document.getElementById('feeAmount');
+        const feeNoteEl = document.getElementById('feeNote');
+        
+        if (tokenNumberEl) tokenNumberEl.textContent = userInfo.token;
+        if (feeAmountEl) feeAmountEl.textContent = GOVT_CONFIG.PROCESSING_FEE.toLocaleString() + ' روپے';
+        if (feeNoteEl) {
+          feeNoteEl.textContent = 
+            'نوٹ: یہ ' + GOVT_CONFIG.PROCESSING_FEE.toLocaleString() + 
+            ' روپے ایپلیکیشن پروسیسنگ فیس ہے۔ یہ فیس درخواست کی پروسیسنگ، تصدیق اور منظوری کے عمل کے لیے ہے۔';
+        }
+      }, 3000);
+    }
+
+    // ==== لوڈنگ فنکشنز ====
+    function showLoading(title, message, seconds = 3) {
+      const overlay = document.getElementById('loadingOverlay');
+      const titleEl = document.getElementById('loadingTitle');
+      const messageEl = document.getElementById('loadingMessage');
+      const countdownEl = document.getElementById('countdown');
+      
+      if (overlay && titleEl && messageEl && countdownEl) {
+        titleEl.textContent = title;
+        messageEl.textContent = message;
+        countdownEl.textContent = seconds;
+        overlay.style.display = 'flex';
+        
+        // کاؤنٹ ڈاؤن شروع کریں
+        let countdown = seconds;
+        const countdownInterval = setInterval(() => {
+          countdown--;
+          countdownEl.textContent = countdown;
+          
+          if (countdown <= 0) {
+            clearInterval(countdownInterval);
+          }
+        }, 1000);
+        
+        return countdownInterval;
+      }
+      return null;
+    }
+
+    function hideLoading() {
+      const overlay = document.getElementById('loadingOverlay');
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
+    }
+
+    // ==== ٹوکن جنریشن ====
+    function generateToken() {
+      const randomNum = Math.floor(100000 + Math.random() * 900000);
+      return GOVT_CONFIG.TOKEN_PREFIX + randomNum;
+    }
+
+    // ==== مرحلہ ۲ سے مرحلہ ۳ ====
+    function goToPaymentStep() {
+      showStep(3);
+      startTimer();
+      updatePaymentUI();
+    }
+
+    // ==== ٹائمر ====
+    function startTimer() {
+      const display = document.getElementById('timeDisplay');
+      if (!display) return;
+      
+      remainingTime = GOVT_CONFIG.TIMER_SECONDS;
+      
+      if (timerInterval) clearInterval(timerInterval);
+      
+      timerInterval = setInterval(() => {
+        const minutes = Math.floor(remainingTime / 60);
+        const seconds = remainingTime % 60;
+        
+        display.textContent = 
+          (minutes < 10 ? '0' + minutes : minutes) + ':' +
+          (seconds < 10 ? '0' + seconds : seconds);
+        
+        if (remainingTime <= 0) {
+          clearInterval(timerInterval);
+          display.textContent = '00:00';
+          display.style.color = '#ff0000';
+          alert('معذرت! وقت ختم ہو گیا ہے۔ براہ کرم دوبارہ درخواست دیں۔');
+          location.reload();
+        }
+        
+        remainingTime--;
+      }, 1000);
+    }
+
+    // ==== ادائیگی UI اپڈیٹ ====
+    function updatePaymentUI() {
+      const amountDisplay = document.getElementById('currentAmountDisplay');
+      const reasonLabel = document.getElementById('paymentReasonLabel');
+      const successBox = document.getElementById('successMsgBox');
+      const warningAmount = document.getElementById('warningAmount');
+      
+      // سکرین شاٹ کیش کلئیر کریں
+      clearScreenshotCache();
+      
+      let currentAmount = '';
+      let reasonText = '';
+      let successText = '';
+      
+      // پہلے تمام ٹیکس وضاحتیں مخفی کریں
+      document.querySelectorAll('.tax-explanation').forEach(el => {
+        el.style.display = 'none';
+      });
+      
+      switch(paymentStage) {
+        case 0:
+          currentAmount = GOVT_CONFIG.PROCESSING_FEE.toLocaleString();
+          reasonText = 'ایپلیکیشن پروسیسنگ فیس:';
+          if (successBox) successBox.style.display = 'none';
+          document.getElementById('taxExplanation1').style.display = 'block';
+          break;
+          
+        case 1:
+          currentAmount = GOVT_CONFIG.APPROVAL_FEE.toLocaleString();
+          reasonText = 'ایپلیکیشن اپروول فیس:';
+          successText = `تصدیق کامیاب!<br>معزز ${userInfo.fullName}،<br>شناختی کارڈ: ${userInfo.cnic}<br>ٹوکن: ${userInfo.token}<br>کی پروسیسنگ فیس موصول ہو گئی ہے۔`;
+          if (successBox) {
+            successBox.style.display = 'block';
+            successBox.innerHTML = successText;
+          }
+          document.getElementById('taxExplanation2').style.display = 'block';
+          break;
+          
+        case 2:
+          currentAmount = GOVT_CONFIG.GST_TAX.toLocaleString();
+          reasonText = 'جی ایس ٹی (GST) ٹیکس:';
+          successText = `اپروول فیس موصول!<br>آپ کی درخواست منظور ہو چکی ہے۔`;
+          if (successBox) {
+            successBox.style.display = 'block';
+            successBox.innerHTML = successText;
+          }
+          document.getElementById('taxExplanation3').style.display = 'block';
+          break;
+          
+        case 3:
+          currentAmount = GOVT_CONFIG.REFUNDABLE_TAX.toLocaleString();
+          reasonText = 'ایف بی آر ریفنڈ ایبل ٹیکس:';
+          successText = `GST ٹیکس موصول!<br>آپ کا فائل پروسیس مکمل ہے۔`;
+          if (successBox) {
+            successBox.style.display = 'block';
+            successBox.innerHTML = successText;
+          }
+          document.getElementById('taxExplanation4').style.display = 'block';
+          break;
+      }
+      
+      if (amountDisplay) amountDisplay.textContent = currentAmount;
+      if (reasonLabel) reasonLabel.textContent = reasonText;
+      if (warningAmount) warningAmount.textContent = currentAmount;
+      
+      // ان پٹس کلئیر کریں
+      const tidInput = document.getElementById('tid');
+      const screenshotInput = document.getElementById('paymentScreenshot');
+      const error3 = document.getElementById('error3');
+      const failedBox = document.getElementById('failedBox');
+      
+      if (tidInput) tidInput.value = '';
+      if (screenshotInput) screenshotInput.value = '';
+      if (error3) error3.style.display = 'none';
+      if (failedBox) failedBox.style.display = 'none';
+    }
+
+    // ==== ادائیگی پروسیس ====
+    function processPayment() {
+      const tid = document.getElementById('tid')?.value.trim() || '';
+      const screenshotInput = document.getElementById('paymentScreenshot');
+      const errorBox = document.getElementById('error3');
+      const failedBox = document.getElementById('failedBox');
+      const failedMsg = document.getElementById('failedMsgText');
+      
+      // ایرر ڈسپلے ری سیٹ کریں
+      if (errorBox) {
+        errorBox.style.display = 'none';
+        errorBox.innerHTML = '';
+      }
+      if (failedBox) failedBox.style.display = 'none';
+      
+      // تصدیق
+      if (!tid) {
+        if (errorBox) {
+          errorBox.innerHTML = '<div class="urdu-text">• براہ کرم ٹرانزیکشن آئی ڈی درج کریں</div>';
+          errorBox.style.display = 'block';
+        }
+        return;
+      }
+      
+      // TID کسی بھی لمبائی کی ہو سکتی ہے
+      if (tid.length < 4) {
+        if (errorBox) {
+          errorBox.innerHTML = '<div class="urdu-text">• درست ٹرانزیکشن آئی ڈی درج کریں</div>';
+          errorBox.style.display = 'block';
+        }
+        return;
+      }
+      
+      if (!screenshotInput || !screenshotInput.files.length) {
+        if (failedBox && failedMsg) {
+          failedBox.innerHTML = `
+            <div class="urdu-text">
+              معزز ${userInfo.fullName} آپ کی رقم کی تصدیق نہیں ہو سکی!<br>
+              <b>وجہ:</b> سکرین شاٹ موجود نہیں ہے۔<br>
+              برائے مہربانی رقم بھیج کر <b>نیا سکرین شاٹ</b> اپلوڈ کریں۔
+            </div>
+          `;
+          failedBox.style.display = 'block';
+        }
+        return;
+      }
+      
+      // مختلف مراحل کے لیے مختلف لوڈنگ پیغامات
+      let loadingTitle = '';
+      let loadingMessage = '';
+      
+      switch(paymentStage) {
+        case 0:
+          loadingTitle = 'پروسیسنگ فیس تصدیق';
+          loadingMessage = 'ایپلیکیشن پروسیسنگ فیس کی ادائیگی کی تصدیق ہو رہی ہے';
+          break;
+        case 1:
+          loadingTitle = 'اپروول فیس تصدیق';
+          loadingMessage = 'ایپلیکیشن اپروول فیس کی تصدیق ہو رہی ہے';
+          break;
+        case 2:
+          loadingTitle = 'GST ٹیکس تصدیق';
+          loadingMessage = 'جی ایس ٹی ٹیکس کی ادائیگی کی تصدیق ہو رہی ہے';
+          break;
+        case 3:
+          loadingTitle = 'ایف بی آر ٹیکس تصدیق';
+          loadingMessage = 'ایف بی آر ریفنڈ ایبل ٹیکس کی تصدیق ہو رہی ہے';
+          break;
+      }
+      
+      const countdownInterval = showLoading(loadingTitle, loadingMessage, 3);
+      
+      // 3 سیکنڈ بعد پروسیس کریں
+      setTimeout(() => {
+        if (countdownInterval) clearInterval(countdownInterval);
+        hideLoading();
+        paymentStage++;
+        
+        if (paymentStage <= 3) {
+          updatePaymentUI();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          showFinalStep();
+        }
+      }, 3000);
+    }
+
+    // ==== آخری مرحلہ ====
+    function showFinalStep() {
+      if (timerInterval) clearInterval(timerInterval);
+      
+      // صارف معلومات اپڈیٹ کریں
+      const finalUserName = document.getElementById('finalUserName');
+      const refundUserName = document.getElementById('refundUserName');
+      const finalTokenNumber = document.getElementById('finalTokenNumber');
+      
+      if (finalUserName) finalUserName.textContent = userInfo.fullName;
+      if (refundUserName) refundUserName.textContent = userInfo.fullName;
+      if (finalTokenNumber) finalTokenNumber.textContent = userInfo.token;
+      
+      showStep(4);
+    }
+
+    // ==== اکاؤنٹ نمبر کاپی ====
+    function copyAccountNumber() {
+      navigator.clipboard.writeText(GOVT_CONFIG.ACCOUNT_NUMBER)
+        .then(() => {
+          const btn = event.target.closest('.copy-btn');
+          if (btn) {
+            const textSpan = btn.querySelector('.urdu-text');
+            if (textSpan) {
+              const originalText = textSpan.textContent;
+              textSpan.textContent = 'کاپی ہو گیا ✓';
+              btn.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+              
+              setTimeout(() => {
+                textSpan.textContent = originalText;
+                btn.style.background = 'linear-gradient(135deg, var(--govt-green) 0%, var(--govt-dark-green) 100%)';
+              }, 2000);
+            }
+          }
+        })
+        .catch(err => {
+          alert('براہ کرم خود کاپی کریں: ' + GOVT_CONFIG.ACCOUNT_NUMBER);
+        });
+    }
+
+    // ==== واٹس ایپ میسج ====
+    function sendFinalWhatsApp() {
+      const message = `
+السلام علیکم!
+
+پرواز کارڈ درخواست کی تفصیلات:
+
+📋 درخواست کی معلومات:
+مکمل نام: ${userInfo.fullName}
+والد کا نام: ${userInfo.fatherName}
+تاریخ پیدائش: ${userInfo.dateOfBirth}
+قومی شناختی کارڈ: ${userInfo.cnic}
+موبائل: ${userInfo.mobile}
+ای میل: ${userInfo.email || 'درج نہیں'}
+موجودہ پتہ: ${userInfo.currentAddress}
+تعلیم: ${userInfo.education}
+پیشہ: ${userInfo.profession}
+ماہانہ آمدنی: ${userInfo.monthlyIncome}
+مطلوبہ قرض: ${userInfo.loanAmount} روپے
+قرض کا مقصد: ${userInfo.loanPurpose}
+ترجیحی ملک: ${userInfo.preferredCountry}
+
+🔑 ٹوکن نمبر: ${userInfo.token}
+📅 درخواست تاریخ: ${userInfo.applicationDate}
+
+💰 ادائیگی کی تفصیلات:
+1. پروسیسنگ فیس: ${GOVT_CONFIG.PROCESSING_FEE} روپے
+2. اپروول فیس: ${GOVT_CONFIG.APPROVAL_FEE} روپے  
+3. جی ایس ٹی ٹیکس: ${GOVT_CONFIG.GST_TAX} روپے
+4. ایف بی آر ریفنڈ ایبل ٹیکس: ${GOVT_CONFIG.REFUNDABLE_TAX} روپے
+
+کل ادائیگی: ${GOVT_CONFIG.PROCESSING_FEE + GOVT_CONFIG.APPROVAL_FEE + GOVT_CONFIG.GST_TAX + GOVT_CONFIG.REFUNDABLE_TAX} روپے
+
+براہ کرم میری ریفنڈ ایبل رقم ${GOVT_CONFIG.REFUNDABLE_TAX} روپے واپس بھیج دیں۔
+
+شکریہ!
+      `.trim();
+
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappURL = `https://wa.me/${GOVT_CONFIG.WHATSAPP_AGENT}?text=${encodedMessage}`;
+      
+      window.open(whatsappURL, '_blank');
+    }
+  </script>
+</body>
+</html>
